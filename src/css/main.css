@@ -2549,8 +2549,8 @@ body[data-cols="1"] .folders-grid {
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-md);
   box-shadow: var(--glass-shadow-hover);
-  min-width: 180px;
-  max-height: 380px;
+  min-width: 196px;
+  max-height: 400px;
   overflow-y: auto;
   z-index: 9999;
   opacity: 0;

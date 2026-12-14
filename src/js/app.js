@@ -7,7 +7,7 @@ import { Settings }  from './settings.js';
 import { GistSync }  from './gist-sync.js';
 
 /**
- * Cloud StartPage HaYTooL v5.6
+ * Cloud StartPage HaYTooL v5.7
  */
 class StartPageApp {
   async init() {
@@ -50,7 +50,7 @@ class StartPageApp {
         this.initQuotes();
       });
       
-      console.log('✨ Cloud StartPage HaYTooL v5.6 - hazır.');
+      console.log('✨ Cloud StartPage HaYTooL v5.7 - hazır.');
       
       // Günün ilk açılışında arka planda sessizce otomatik Gist yedeği al
       setTimeout(() => {
@@ -161,8 +161,11 @@ class StartPageApp {
       yandex:     { name: 'Yandex',      icon: 'https://yandex.com/favicon.ico' },
       bing:       { name: 'Bing',        icon: 'https://www.bing.com/favicon.ico' },
       duckduckgo: { name: 'DuckDuckGo',  icon: 'https://duckduckgo.com/favicon.ico' },
-      youtube:    { name: 'YouTube',     icon: 'https://www.youtube.com/favicon.ico' },
-      chatgpt:    { name: 'ChatGPT',     icon: 'https://www.google.com/s2/favicons?domain=chatgpt.com&sz=64' },
+      youtube:       { name: 'YouTube',     icon: 'https://www.youtube.com/favicon.ico' },
+      google_images: { name: I18n.t('search_engine_google_images', 'Google Görseller'), icon: 'https://www.google.com/favicon.ico' },
+      yandex_images: { name: I18n.t('search_engine_yandex_images', 'Yandex Görseller'), icon: 'https://yandex.com/favicon.ico' },
+      makerworld:    { name: 'MakerWorld',  icon: 'https://www.google.com/s2/favicons?domain=makerworld.com&sz=64' },
+      chatgpt:       { name: 'ChatGPT',     icon: 'https://www.google.com/s2/favicons?domain=chatgpt.com&sz=64' },
       perplexity: { name: 'Perplexity',  icon: 'https://www.google.com/s2/favicons?domain=perplexity.ai&sz=64' },
       gemini:     { name: 'Gemini',      icon: 'https://www.google.com/s2/favicons?domain=gemini.google.com&sz=64' },
       claude:     { name: 'Claude',      icon: 'https://www.google.com/s2/favicons?domain=claude.ai&sz=64' },
@@ -283,6 +286,9 @@ class StartPageApp {
           case 'bing': url = 'https://www.bing.com/search?q=' + encodeURIComponent(q); break;
           case 'duckduckgo': url = 'https://duckduckgo.com/?q=' + encodeURIComponent(q); break;
           case 'youtube': url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q); break;
+          case 'google_images': url = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q); break;
+          case 'yandex_images': url = 'https://yandex.com/images/search?text=' + encodeURIComponent(q); break;
+          case 'makerworld': url = 'https://makerworld.com/en/search/models?keyword=' + encodeURIComponent(q); break;
           case 'chatgpt': url = 'https://chatgpt.com/?q=' + encodeURIComponent(q); break;
           case 'perplexity': url = 'https://www.perplexity.ai/search?q=' + encodeURIComponent(q); break;
           case 'gemini': url = 'https://gemini.google.com/app?prompt=' + encodeURIComponent(q); break;
